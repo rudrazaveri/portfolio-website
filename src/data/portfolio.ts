@@ -241,12 +241,12 @@ export const PORTFOLIO_DATA = {
   podcast: {
     eyebrow: 'Audio & Script',
     title: 'Audio Podcast',
-    episodeTitle: 'Episode 01 — On Rhythm, Framing & Visual Storytelling',
+    episodeTitle: 'Episode 1 — Everyday Life in East Bengaluru',
     duration: '18:24',
     year: '2025',
     description:
-      'A candid audio conversation unpacking creative direction, narrative pacing in the edit suite, and building emotional tension through sound.',
-    topics: ['Creative Direction', 'Editing Rhythm', 'Soundscape', 'Storytelling'],
+      'Heavy rain flooded the Panathur railway bridge, stopping all movement, until a call to my brother guided me over the railway tracks to escape.',
+    topics: ['Audio Storytelling', 'Soundscape', 'Bengaluru', 'Personal Narrative'],
     audioUrl: '',
     driveAudioPreviewUrl: 'https://drive.google.com/file/d/1fNvOvJqb0AOo4Q_0OTScUiKlboEef3vQ/preview',
     docxUrl: 'https://docs.google.com/document/d/1ngMC-BPi-Z1ONu3NmGNy1oCQF5aqxCMO/export?format=docx',

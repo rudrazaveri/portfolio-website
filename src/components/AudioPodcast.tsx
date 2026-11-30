@@ -59,7 +59,7 @@ export const AudioPodcast: React.FC = () => {
   return (
     <section id="podcast" className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <SectionHeading
-        eyebrow={`04 / ${podcast.eyebrow}`}
+        eyebrow={`05 / ${podcast.eyebrow}`}
         title={podcast.title}
         description="Spoken storytelling, director commentary, and accompanying episode script."
       />

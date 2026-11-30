@@ -13,7 +13,7 @@ export const ThroughMyLens: React.FC<ThroughMyLensProps> = ({ onOpenGallery }) =
     <section id="through-my-lens" className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <SectionHeading
-          eyebrow="05 / Photography"
+          eyebrow="06 / Photography"
           title="THROUGH MY LENS"
           description="Unscripted frames, natural light studies, and quiet architectural geometry captured between shoots."
         />

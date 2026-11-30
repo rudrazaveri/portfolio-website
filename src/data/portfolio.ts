@@ -249,8 +249,8 @@ export const PORTFOLIO_DATA = {
     topics: ['Creative Direction', 'Editing Rhythm', 'Soundscape', 'Storytelling'],
     audioUrl: '',
     driveAudioPreviewUrl: 'https://drive.google.com/file/d/1fNvOvJqb0AOo4Q_0OTScUiKlboEef3vQ/preview',
-    docxUrl: '',
-    driveDocxPreviewUrl: '',
+    docxUrl: 'https://docs.google.com/document/d/1ngMC-BPi-Z1ONu3NmGNy1oCQF5aqxCMO/export?format=docx',
+    driveDocxPreviewUrl: 'https://docs.google.com/document/d/1ngMC-BPi-Z1ONu3NmGNy1oCQF5aqxCMO/preview',
     docxLabel: 'Episode Script & Notes (.docx)',
   } as PodcastData,
   lens: [

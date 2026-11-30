@@ -22,7 +22,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
       disciplines.join(' · '),
       '',
       'SELECTED WORKS',
-      ...projects.map((p) => `• ${p.title} (${p.year}) — ${p.category}: ${p.boxes.join(', ')}`),
+      ...projects.map((p) => `• ${p.title} — ${p.category}: ${p.boxes.join(', ')}`),
     ];
 
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
@@ -102,7 +102,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
                         <span className="font-medium text-[#f4f3ef]">
                           {project.title} · <span className="text-stone-400">{project.category}</span>
                         </span>
-                        <span className="font-mono text-xs text-stone-500">{project.year}</span>
                       </div>
                       <p className="mt-1 text-xs text-stone-400">{project.boxes.join(' · ')}</p>
                     </div>

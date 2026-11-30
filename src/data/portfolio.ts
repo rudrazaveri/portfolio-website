@@ -80,7 +80,7 @@ export const PORTFOLIO_DATA = {
     name: 'Vrushali Modi',
     monogram: 'VM',
     role: 'Creative Director & Filmmaker',
-    location: 'Mumbai / Remote Worldwide',
+    location: 'Bengaluru / Remote Worldwide',
     email: 'vrushalimodi9@gmail.com',
     instagram: 'https://instagram.com',
     vimeo: 'https://vimeo.com',

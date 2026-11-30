@@ -248,7 +248,7 @@ export const PORTFOLIO_DATA = {
       'A candid audio conversation unpacking creative direction, narrative pacing in the edit suite, and building emotional tension through sound.',
     topics: ['Creative Direction', 'Editing Rhythm', 'Soundscape', 'Storytelling'],
     audioUrl: '',
-    driveAudioPreviewUrl: '',
+    driveAudioPreviewUrl: 'https://drive.google.com/file/d/1fNvOvJqb0AOo4Q_0OTScUiKlboEef3vQ/preview',
     docxUrl: '',
     driveDocxPreviewUrl: '',
     docxLabel: 'Episode Script & Notes (.docx)',

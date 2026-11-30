@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { AudioPodcast } from './components/AudioPodcast';
 import { Contact } from './components/Contact';
 import { CustomCursor } from './components/CustomCursor';
 import { Experience } from './components/Experience';
@@ -11,6 +12,7 @@ import { PageLoader } from './components/PageLoader';
 import { Projects } from './components/Projects';
 import { ResumeModal } from './components/ResumeModal';
 import { ScrollProgress } from './components/ScrollProgress';
+import { ShortFilms } from './components/ShortFilms';
 import { ThroughMyLens } from './components/ThroughMyLens';
 
 export function App() {
@@ -39,6 +41,8 @@ export function App() {
             <main>
               <Hero />
               <Projects />
+              <ShortFilms />
+              <AudioPodcast />
               <ThroughMyLens onOpenGallery={() => setView('gallery')} />
               <Experience />
               <Contact />

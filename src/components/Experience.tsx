@@ -7,7 +7,7 @@ export const Experience: React.FC = () => {
   return (
     <section id="experience" className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <SectionHeading
-        eyebrow="04 / Experience"
+        eyebrow="06 / Experience"
         title="Studio & Production Credits"
         description="Selected leadership and post-production roles across commercial studios and independent productions."
       />

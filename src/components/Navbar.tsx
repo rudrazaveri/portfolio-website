@@ -5,7 +5,9 @@ import { PORTFOLIO_DATA } from '../data/portfolio';
 
 const NAV_LINKS = [
   { label: 'Work', href: '#projects' },
-  { label: 'Through My Lens', href: '#through-my-lens' },
+  { label: 'Shorts', href: '#short-films' },
+  { label: 'Podcast', href: '#podcast' },
+  { label: 'Lens', href: '#through-my-lens' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -27,7 +29,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['hero', 'projects', 'through-my-lens', 'experience', 'contact'];
+    const sectionIds = [
+      'hero',
+      'projects',
+      'short-films',
+      'podcast',
+      'through-my-lens',
+      'experience',
+      'contact',
+    ];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

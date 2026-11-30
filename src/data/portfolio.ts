@@ -34,6 +34,35 @@ export interface LensFrame {
   imageUrl: string;
 }
 
+export interface ShortFilmItem {
+  id: string;
+  indexLabel: string;
+  title: string;
+  year: string;
+  duration: string;
+  logline: string;
+  description: string;
+  roles: string[];
+  palette: string;
+  videoUrl?: string;
+  drivePreviewUrl?: string;
+}
+
+export interface PodcastData {
+  eyebrow: string;
+  title: string;
+  episodeTitle: string;
+  duration: string;
+  year: string;
+  description: string;
+  topics: string[];
+  audioUrl?: string;
+  driveAudioPreviewUrl?: string;
+  docxUrl?: string;
+  driveDocxPreviewUrl?: string;
+  docxLabel: string;
+}
+
 export interface GalleryFrame {
   id: string;
   title: string;
@@ -128,8 +157,8 @@ export const PORTFOLIO_DATA = {
       mediaType: 'video',
     },
     {
-      id: 'fenes',
-      title: 'Fenes',
+      id: 'Fenius and Ferb',
+      title: 'Fenius and Ferb',
       year: '2024',
       category: 'Motion & Identity Film',
       logline: 'Fluid spatial typography and minimalist visual rhythm.',
@@ -170,6 +199,51 @@ export const PORTFOLIO_DATA = {
       mediaType: 'pdf',
     },
   ] as CreativeProject[],
+  shortFilms: [
+    {
+      id: 'short-film-1',
+      indexLabel: 'Film 01',
+      title: 'Short Film — Part I',
+      year: '2025',
+      duration: '06:40',
+      logline: 'An atmospheric study of silence, movement, and emotional turning points.',
+      description:
+        'Directed and edited as a two-part visual narrative. Replace the videoUrl or drivePreviewUrl with your first short film link.',
+      roles: ['Direction', 'Editing', 'Storytelling'],
+      palette: 'from-stone-900 via-zinc-950 to-black',
+      videoUrl: '',
+      drivePreviewUrl: '',
+    },
+    {
+      id: 'short-film-2',
+      indexLabel: 'Film 02',
+      title: 'Short Film — Part II',
+      year: '2025',
+      duration: '08:15',
+      logline: 'The second chapter — sharper pacing, chiaroscuro framing, and resolution.',
+      description:
+        'Continues the visual arc with heightened sound design and rhythmic cuts. Replace the videoUrl or drivePreviewUrl with your second short film link.',
+      roles: ['Direction', 'Cinematography', 'Editing'],
+      palette: 'from-neutral-900 via-stone-950 to-black',
+      videoUrl: '',
+      drivePreviewUrl: '',
+    },
+  ] as ShortFilmItem[],
+  podcast: {
+    eyebrow: 'Audio & Script',
+    title: 'Audio Podcast',
+    episodeTitle: 'Episode 01 — On Rhythm, Framing & Visual Storytelling',
+    duration: '18:24',
+    year: '2025',
+    description:
+      'A candid audio conversation unpacking creative direction, narrative pacing in the edit suite, and building emotional tension through sound.',
+    topics: ['Creative Direction', 'Editing Rhythm', 'Soundscape', 'Storytelling'],
+    audioUrl: '',
+    driveAudioPreviewUrl: '',
+    docxUrl: '',
+    driveDocxPreviewUrl: '',
+    docxLabel: 'Episode Script & Notes (.docx)',
+  } as PodcastData,
   lens: [
     {
       id: 'lens-1',

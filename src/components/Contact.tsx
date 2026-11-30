@@ -35,7 +35,7 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <SectionHeading
-        eyebrow="07 / Inquiries"
+        eyebrow="06 / Inquiries"
         title="Let’s create together"
         description="Available for commercial direction, brand films, editorial cuts, and creative collaborations worldwide."
       />

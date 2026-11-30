@@ -84,7 +84,7 @@ export const PORTFOLIO_DATA = {
     vimeo: 'https://vimeo.com',
     linkedin: 'https://linkedin.com',
     showreelVideoUrl:
-      'https://assets.mixkit.co/videos/preview/mixkit-ink-swirling-in-water-in-slow-motion-171-large.mp4',
+      'https://www.dropbox.com/scl/fi/nj3kzwduqoipci06xlobn/intro.mp4?rlkey=bbfe0m2etut08pbyus6losl6k&raw=1',
   },
   disciplines: [
     'Motion designing',

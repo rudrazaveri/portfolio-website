@@ -1,22 +1,26 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Play } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../data/portfolio';
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FileText, Play, X } from 'lucide-react';
+import { type CreativeProject, PORTFOLIO_DATA } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
 
 export const Projects: React.FC = () => {
+  const [activeProject, setActiveProject] = useState<CreativeProject | null>(null);
+
   return (
     <section id="projects" className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <SectionHeading
         eyebrow="02 / Selected Works"
         title="Films & Visual Direction"
-        description="A curated reel of commercial direction, narrative editing, and motion-driven brand storytelling."
+        description="A curated reel of commercial direction, narrative editing, brand systems, and motion-driven storytelling."
       />
 
       <div className="space-y-20 sm:space-y-28">
         {PORTFOLIO_DATA.projects.map((project, idx) => {
           const isFire = project.id === 'fire';
           const isKhurja = project.id === 'khurja';
+          const isPdf = project.mediaType === 'pdf';
+          const hasMedia = Boolean(project.videoUrl || project.drivePreviewUrl);
 
           return (
             <motion.article
@@ -28,13 +32,25 @@ export const Projects: React.FC = () => {
               className="group border-b border-white/[0.06] pb-16 last:border-b-0 sm:pb-20"
             >
               {/* Cinematic 16:9 / 21:9 Visual Frame */}
-              <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e0e10]">
+              <div
+                onClick={() => hasMedia && setActiveProject(project)}
+                role={hasMedia ? 'button' : undefined}
+                tabIndex={hasMedia ? 0 : undefined}
+                onKeyDown={(e) => {
+                  if (hasMedia && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    setActiveProject(project);
+                  }
+                }}
+                className={`relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e0e10] ${
+                  hasMedia ? 'cursor-pointer' : ''
+                }`}
+              >
                 <motion.div
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className={`relative aspect-[16/9] w-full bg-gradient-to-br ${project.palette} sm:aspect-[21/9]`}
                 >
-                  {/* Dramatic subtle ambient light for Fire & atmospheric grain for all */}
                   <div aria-hidden="true" className="film-grain absolute inset-0 opacity-60" />
 
                   {isFire && (
@@ -46,8 +62,7 @@ export const Projects: React.FC = () => {
                     />
                   )}
 
-                  {/* Minimal frame corner markers */}
-                  <div className="absolute inset-4 flex flex-col justify-between pointer-events-none sm:inset-6">
+                  <div className="pointer-events-none absolute inset-4 flex flex-col justify-between sm:inset-6">
                     <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-stone-400">
                       <span>0{idx + 1} / {project.year}</span>
                       <span>{project.category}</span>
@@ -58,7 +73,11 @@ export const Projects: React.FC = () => {
                         {project.title}
                       </span>
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition-transform duration-300 group-hover:scale-110">
-                        <Play className="h-4 w-4 fill-current translate-x-0.5" />
+                        {isPdf ? (
+                          <FileText className="h-4 w-4" />
+                        ) : (
+                          <Play className="h-4 w-4 fill-current translate-x-0.5" />
+                        )}
                       </span>
                     </div>
                   </div>
@@ -83,7 +102,7 @@ export const Projects: React.FC = () => {
               <div
                 className={`mt-8 grid gap-3 ${
                   isKhurja
-                    ? 'grid-cols-1 max-w-xs'
+                    ? 'max-w-xs grid-cols-1'
                     : project.boxes.length === 4
                       ? 'grid-cols-2 sm:grid-cols-4'
                       : 'grid-cols-1 sm:grid-cols-3'
@@ -109,6 +128,67 @@ export const Projects: React.FC = () => {
           );
         })}
       </div>
+
+      {/* Cinematic Video / Brand Manual Lightbox Modal */}
+      <AnimatePresence>
+        {activeProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl overflow-hidden rounded-xl border border-white/10 bg-[#0e0e10] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
+                <div>
+                  <h3 className="font-display text-lg font-medium text-[#f4f3ef]">
+                    {activeProject.title}
+                  </h3>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-stone-400">
+                    {activeProject.category} · {activeProject.year}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(null)}
+                  aria-label="Close media player"
+                  className="rounded-full border border-white/15 p-2 text-stone-300 transition-colors hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="aspect-video w-full bg-black">
+                {activeProject.videoUrl ? (
+                  <video
+                    src={activeProject.videoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="h-full w-full"
+                  />
+                ) : activeProject.drivePreviewUrl ? (
+                  <iframe
+                    src={activeProject.drivePreviewUrl}
+                    title={activeProject.title}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : null}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

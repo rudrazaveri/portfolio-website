@@ -10,6 +10,9 @@ export interface CreativeProject {
   aspect: 'wide' | 'cinematic';
   palette: string;
   accentLabel?: string;
+  videoUrl?: string;
+  drivePreviewUrl?: string;
+  mediaType?: 'video' | 'pdf';
 }
 
 export interface ExperienceItem {
@@ -78,6 +81,8 @@ export const PORTFOLIO_DATA = {
       boxes: ['Filming', 'Creative direction', 'Editing', 'Motion designing'],
       aspect: 'wide',
       palette: 'from-stone-900 via-zinc-900 to-neutral-950',
+      drivePreviewUrl: 'https://drive.google.com/file/d/1GeH3ZGYZmBUYyXb7mCiOW06bCVDmIChE/preview',
+      mediaType: 'video',
     },
     {
       id: 'wall-e',
@@ -90,6 +95,8 @@ export const PORTFOLIO_DATA = {
       boxes: ['Creative direction', 'Editing', 'Advertisement scripting'],
       aspect: 'cinematic',
       palette: 'from-neutral-900 via-stone-950 to-black',
+      drivePreviewUrl: 'https://drive.google.com/file/d/17bHsD0xCLWsG2Xf5_qD3yDnRGOrVm2xF/preview',
+      mediaType: 'video',
     },
     {
       id: 'khurja',
@@ -102,10 +109,12 @@ export const PORTFOLIO_DATA = {
       boxes: ['Editing'],
       aspect: 'wide',
       palette: 'from-zinc-900 via-neutral-950 to-stone-950',
+      drivePreviewUrl: 'https://drive.google.com/file/d/1V4JraHYYvvt4A3KgbXo810ONfnJPt5me/preview',
+      mediaType: 'video',
     },
     {
       id: 'fire',
-      title: 'Fire',
+      title: 'California Fires',
       year: '2024',
       category: 'Narrative Visual Piece',
       logline: 'Raw energy, chiaroscuro lighting, and visceral momentum.',
@@ -115,6 +124,8 @@ export const PORTFOLIO_DATA = {
       aspect: 'cinematic',
       palette: 'from-stone-900/90 via-red-950/25 to-black',
       accentLabel: 'Dramatic Cut',
+      drivePreviewUrl: 'https://drive.google.com/file/d/1f3ZCen8oHd1X5LT3adDKZ1gSGt1tNrXG/preview',
+      mediaType: 'video',
     },
     {
       id: 'fenes',
@@ -127,6 +138,36 @@ export const PORTFOLIO_DATA = {
       boxes: ['Motion', 'Color', 'Direction'],
       aspect: 'wide',
       palette: 'from-zinc-900 via-slate-950 to-black',
+      drivePreviewUrl: 'https://drive.google.com/file/d/1GNWVemC77RrEIUpXJ3dqtIqn7lR4C3p1/preview',
+      mediaType: 'video',
+    },
+    {
+      id: 'cid',
+      title: 'CID',
+      year: '2024',
+      category: 'Investigative Visual Edit',
+      logline: 'Suspense-driven pacing, sharp sound cues, and dramatic narrative tension.',
+      description:
+        'Edited a high-tension visual sequence built around rhythmic cuts, atmospheric audio layering, and crisp narrative momentum.',
+      boxes: ['Video editing', 'Sound design', 'Pacing'],
+      aspect: 'cinematic',
+      palette: 'from-zinc-900 via-stone-950 to-black',
+      drivePreviewUrl: 'https://drive.google.com/file/d/1HSLAm3vAsku8ENVkZrJ-s_hixh4WHu8I/preview',
+      mediaType: 'video',
+    },
+    {
+      id: 'brand-manual',
+      title: 'Brand Manual',
+      year: '2024',
+      category: 'Brand Identity & Guidelines',
+      logline: 'Comprehensive visual identity system, typography rules, and brand architecture.',
+      description:
+        'Crafted a complete brand manual defining logo usage, color systems, editorial typography, and visual tone across digital and print touchpoints.',
+      boxes: ['Branding', 'Creative direction', 'Visual system'],
+      aspect: 'wide',
+      palette: 'from-stone-900 via-neutral-950 to-black',
+      drivePreviewUrl: 'https://drive.google.com/file/d/19pu3_RuCu41mPOaD58buPOW8WHi9z5KJ/preview',
+      mediaType: 'pdf',
     },
   ] as CreativeProject[],
   lens: [

@@ -51,6 +51,21 @@ export const Projects: React.FC = () => {
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className={`relative aspect-[16/9] w-full bg-gradient-to-br ${project.palette} sm:aspect-[21/9]`}
                 >
+                  {project.thumbnailUrl && (
+                    <img
+                      src={project.thumbnailUrl}
+                      alt={`${project.title} preview`}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="absolute inset-0 h-full w-full object-cover opacity-65 transition-opacity duration-500 group-hover:opacity-85"
+                    />
+                  )}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/50"
+                  />
                   <div aria-hidden="true" className="film-grain absolute inset-0 opacity-60" />
 
                   {isFire && (

@@ -12,6 +12,7 @@ export interface CreativeProject {
   accentLabel?: string;
   videoUrl?: string;
   drivePreviewUrl?: string;
+  thumbnailUrl?: string;
   mediaType?: 'video' | 'pdf';
 }
 
@@ -46,6 +47,7 @@ export interface ShortFilmItem {
   palette: string;
   videoUrl?: string;
   drivePreviewUrl?: string;
+  thumbnailUrl?: string;
 }
 
 export interface PodcastData {
@@ -111,6 +113,7 @@ export const PORTFOLIO_DATA = {
       aspect: 'wide',
       palette: 'from-stone-900 via-zinc-900 to-neutral-950',
       drivePreviewUrl: 'https://drive.google.com/file/d/1GeH3ZGYZmBUYyXb7mCiOW06bCVDmIChE/preview',
+      thumbnailUrl: 'https://drive.google.com/thumbnail?id=1GeH3ZGYZmBUYyXb7mCiOW06bCVDmIChE&sz=w1600',
       mediaType: 'video',
     },
     {
@@ -125,6 +128,7 @@ export const PORTFOLIO_DATA = {
       aspect: 'cinematic',
       palette: 'from-neutral-900 via-stone-950 to-black',
       drivePreviewUrl: 'https://drive.google.com/file/d/17bHsD0xCLWsG2Xf5_qD3yDnRGOrVm2xF/preview',
+      thumbnailUrl: 'https://drive.google.com/thumbnail?id=17bHsD0xCLWsG2Xf5_qD3yDnRGOrVm2xF&sz=w1600',
       mediaType: 'video',
     },
     {
@@ -139,6 +143,7 @@ export const PORTFOLIO_DATA = {
       aspect: 'wide',
       palette: 'from-zinc-900 via-neutral-950 to-stone-950',
       drivePreviewUrl: 'https://drive.google.com/file/d/1V4JraHYYvvt4A3KgbXo810ONfnJPt5me/preview',
+      thumbnailUrl: 'https://drive.google.com/thumbnail?id=1V4JraHYYvvt4A3KgbXo810ONfnJPt5me&sz=w1600',
       mediaType: 'video',
     },
     {
@@ -154,6 +159,7 @@ export const PORTFOLIO_DATA = {
       palette: 'from-stone-900/90 via-red-950/25 to-black',
       accentLabel: 'Dramatic Cut',
       drivePreviewUrl: 'https://drive.google.com/file/d/1f3ZCen8oHd1X5LT3adDKZ1gSGt1tNrXG/preview',
+      thumbnailUrl: 'https://drive.google.com/thumbnail?id=1f3ZCen8oHd1X5LT3adDKZ1gSGt1tNrXG&sz=w1600',
       mediaType: 'video',
     },
     {
@@ -168,6 +174,7 @@ export const PORTFOLIO_DATA = {
       aspect: 'wide',
       palette: 'from-zinc-900 via-slate-950 to-black',
       drivePreviewUrl: 'https://drive.google.com/file/d/1GNWVemC77RrEIUpXJ3dqtIqn7lR4C3p1/preview',
+      thumbnailUrl: 'https://drive.google.com/thumbnail?id=1GNWVemC77RrEIUpXJ3dqtIqn7lR4C3p1&sz=w1600',
       mediaType: 'video',
     },
     {
@@ -182,6 +189,7 @@ export const PORTFOLIO_DATA = {
       aspect: 'cinematic',
       palette: 'from-zinc-900 via-stone-950 to-black',
       drivePreviewUrl: 'https://drive.google.com/file/d/1HSLAm3vAsku8ENVkZrJ-s_hixh4WHu8I/preview',
+      thumbnailUrl: 'https://drive.google.com/thumbnail?id=1HSLAm3vAsku8ENVkZrJ-s_hixh4WHu8I&sz=w1600',
       mediaType: 'video',
     },
     {
@@ -196,6 +204,7 @@ export const PORTFOLIO_DATA = {
       aspect: 'wide',
       palette: 'from-stone-900 via-neutral-950 to-black',
       drivePreviewUrl: 'https://drive.google.com/file/d/19pu3_RuCu41mPOaD58buPOW8WHi9z5KJ/preview',
+      thumbnailUrl: 'https://drive.google.com/thumbnail?id=19pu3_RuCu41mPOaD58buPOW8WHi9z5KJ&sz=w1600',
       mediaType: 'pdf',
     },
   ] as CreativeProject[],

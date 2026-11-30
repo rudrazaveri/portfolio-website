@@ -79,9 +79,6 @@ export const AudioPodcast: React.FC = () => {
                 <Headphones className="h-3.5 w-3.5" />
                 Audio Episode
               </span>
-              <span className="font-mono text-xs text-stone-500">
-                {podcast.year} · {podcast.duration}
-              </span>
             </div>
 
             <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#f4f3ef]">

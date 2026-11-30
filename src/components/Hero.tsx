@@ -1,9 +1,25 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Volume2, VolumeX } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 export const Hero: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 1;
+      void video.play();
+    }
+    setIsMuted(nextMuted);
+  };
+
   return (
     <section id="hero" className="relative bg-[#070708]">
       {/* Fullscreen 100vh Intro Video — NO text beside the video */}
@@ -15,8 +31,9 @@ export const Hero: React.FC = () => {
         />
 
         <video
+          ref={videoRef}
           autoPlay
-          muted
+          muted={isMuted}
           loop
           playsInline
           preload="auto"
@@ -31,6 +48,29 @@ export const Hero: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-black/35 via-transparent to-[#070708]"
         />
+
+        {/* Minimal Sound Toggle Button (bottom-right corner) */}
+        <motion.button
+          type="button"
+          onClick={toggleSound}
+          aria-label={isMuted ? 'Unmute intro video' : 'Mute intro video'}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9, duration: 0.5 }}
+          className="absolute bottom-8 right-6 z-30 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-stone-200 backdrop-blur-md transition-all hover:border-white/40 hover:bg-black/75 hover:text-white sm:right-10"
+        >
+          {isMuted ? (
+            <>
+              <VolumeX className="h-3.5 w-3.5 text-stone-300" />
+              <span>Sound Off</span>
+            </>
+          ) : (
+            <>
+              <Volume2 className="h-3.5 w-3.5 text-[#f4f3ef]" />
+              <span>Sound On</span>
+            </>
+          )}
+        </motion.button>
 
         {/* Minimal scroll cue at bottom of fullscreen video */}
         <motion.a

@@ -1,0 +1,314 @@
+
+export interface CreativeProject {
+  id: string;
+  title: string;
+  year: string;
+  category: string;
+  logline: string;
+  description: string;
+  boxes: string[];
+  aspect: 'wide' | 'cinematic';
+  palette: string;
+  accentLabel?: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  studio: string;
+  location: string;
+  period: string;
+  highlights: string[];
+}
+
+export interface LensFrame {
+  id: string;
+  title: string;
+  location: string;
+  camera: string;
+  ratio: 'portrait' | 'landscape' | 'square';
+  tone: string;
+  imageUrl: string;
+}
+
+export interface GalleryFrame {
+  id: string;
+  title: string;
+  location: string;
+  camera: string;
+  year: string;
+  format: 'tall-portrait' | 'wide-cinematic' | 'small-square' | 'vertical-narrow' | 'large-feature';
+  imageUrl: string;
+}
+
+export const PORTFOLIO_DATA = {
+  profile: {
+    name: 'Rudra Sharma',
+    monogram: 'RS',
+    role: 'Creative Director & Filmmaker',
+    location: 'Mumbai / Remote Worldwide',
+    email: 'rudra.sharma@example.studio',
+    instagram: 'https://instagram.com',
+    vimeo: 'https://vimeo.com',
+    linkedin: 'https://linkedin.com',
+    showreelVideoUrl:
+      'https://assets.mixkit.co/videos/preview/mixkit-ink-swirling-in-water-in-slow-motion-171-large.mp4',
+  },
+  disciplines: [
+    'Motion designing',
+    'Video editing',
+    'Branding',
+    'Creative direction',
+    'Story teller',
+  ],
+  statement: {
+    eyebrow: '01 / Vision',
+    headline: 'Visual storytelling shaped by rhythm, restraint, and atmosphere.',
+    body: 'I direct, edit, and design motion-led narratives for brands, artists, and commercial campaigns—turning abstract ideas into tactile, emotionally resonant cinema.',
+  },
+  projects: [
+    {
+      id: 'zaiko',
+      title: 'Zaiko',
+      year: '2025',
+      category: 'Commercial Film & Brand Launch',
+      logline: 'A tactile visual campaign built around kinetic product framing and rhythmic pacing.',
+      description:
+        'Directed and edited the flagship launch film for Zaiko, uniting live-action cinematography with bespoke motion typography to establish an unmistakable visual identity.',
+      boxes: ['Filming', 'Creative direction', 'Editing', 'Motion designing'],
+      aspect: 'wide',
+      palette: 'from-stone-900 via-zinc-900 to-neutral-950',
+    },
+    {
+      id: 'wall-e',
+      title: 'Wall-E',
+      year: '2025',
+      category: 'Commercial Advertisement',
+      logline: 'High-contrast narrative spot driven by sharp sound design and emotive pacing.',
+      description:
+        'Led end-to-end creative direction and script development, crafting a concise commercial story that balances human warmth with sleek architectural framing.',
+      boxes: ['Creative direction', 'Editing', 'Advertisement scripting'],
+      aspect: 'cinematic',
+      palette: 'from-neutral-900 via-stone-950 to-black',
+    },
+    {
+      id: 'khurja',
+      title: 'Khurja',
+      year: '2024',
+      category: 'Documentary Short',
+      logline: 'An intimate study of craft, texture, and quiet human dedication.',
+      description:
+        'Minimalist documentary cut focused on natural soundscapes, unhurried rhythm, and atmospheric continuity.',
+      boxes: ['Editing'],
+      aspect: 'wide',
+      palette: 'from-zinc-900 via-neutral-950 to-stone-950',
+    },
+    {
+      id: 'fire',
+      title: 'Fire',
+      year: '2024',
+      category: 'Narrative Visual Piece',
+      logline: 'Raw energy, chiaroscuro lighting, and visceral momentum.',
+      description:
+        'A dramatic visual essay exploring tension and transformation through stark light, evocative scripting, and tightly choreographed cuts.',
+      boxes: ['Video editing', 'Storytelling', 'Scripting'],
+      aspect: 'cinematic',
+      palette: 'from-stone-900/90 via-red-950/25 to-black',
+      accentLabel: 'Dramatic Cut',
+    },
+    {
+      id: 'fenes',
+      title: 'Fenes',
+      year: '2024',
+      category: 'Motion & Identity Film',
+      logline: 'Fluid spatial typography and minimalist visual rhythm.',
+      description:
+        'Designed a cohesive motion language and brand film anchored by clean geometry, restrained color grading, and seamless transitions.',
+      boxes: ['Motion', 'Color', 'Direction'],
+      aspect: 'wide',
+      palette: 'from-zinc-900 via-slate-950 to-black',
+    },
+  ] as CreativeProject[],
+  lens: [
+    {
+      id: 'lens-1',
+      title: 'Monsoon Silence',
+      location: 'Mumbai, IN',
+      camera: '35mm · f/1.4',
+      ratio: 'portrait',
+      tone: 'from-zinc-800/60 via-stone-900 to-black',
+      imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      id: 'lens-2',
+      title: 'Last Light at Bandra',
+      location: 'Coastline, IN',
+      camera: '50mm · f/2.0',
+      ratio: 'landscape',
+      tone: 'from-amber-950/30 via-stone-900 to-black',
+      imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=80',
+    },
+    {
+      id: 'lens-3',
+      title: 'Concrete & Shadow',
+      location: 'Jaipur, IN',
+      camera: '24mm · f/2.8',
+      ratio: 'square',
+      tone: 'from-neutral-800/50 via-zinc-950 to-black',
+      imageUrl: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      id: 'lens-4',
+      title: 'After the Set',
+      location: 'Studio 04',
+      camera: '85mm · f/1.8',
+      ratio: 'portrait',
+      tone: 'from-stone-800/50 via-neutral-950 to-black',
+      imageUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      id: 'lens-5',
+      title: 'Night Transit',
+      location: 'Delhi, IN',
+      camera: '35mm · f/1.4',
+      ratio: 'landscape',
+      tone: 'from-slate-900/60 via-zinc-950 to-black',
+      imageUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1100&q=80',
+    },
+    {
+      id: 'lens-6',
+      title: 'Kiln Smoke',
+      location: 'Khurja, IN',
+      camera: '50mm · f/1.8',
+      ratio: 'square',
+      tone: 'from-stone-900/70 via-neutral-950 to-black',
+      imageUrl: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=900&q=80',
+    },
+  ] as LensFrame[],
+  galleryFrames: [
+    {
+      id: 'gal-1',
+      title: 'Solitude in Noir',
+      location: 'Mumbai, IN',
+      camera: '35mm · f/1.4',
+      year: '2025',
+      format: 'tall-portrait',
+      imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      id: 'gal-2',
+      title: 'Horizon Drift',
+      location: 'Konkan Coast',
+      camera: '50mm · f/2.0',
+      year: '2025',
+      format: 'wide-cinematic',
+      imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: 'gal-3',
+      title: 'Brutalist Stillness',
+      location: 'Chandigarh',
+      camera: '24mm · f/2.8',
+      year: '2024',
+      format: 'small-square',
+      imageUrl: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'gal-4',
+      title: 'Midnight Frame',
+      location: 'Studio 04',
+      camera: '85mm · f/1.4',
+      year: '2025',
+      format: 'vertical-narrow',
+      imageUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'gal-5',
+      title: 'Alpine Dusk',
+      location: 'Himachal, IN',
+      camera: '35mm · f/1.8',
+      year: '2024',
+      format: 'large-feature',
+      imageUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: 'gal-6',
+      title: 'Ember Study',
+      location: 'Khurja, IN',
+      camera: '50mm · f/1.4',
+      year: '2024',
+      format: 'tall-portrait',
+      imageUrl: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      id: 'gal-7',
+      title: 'Wet Asphalt',
+      location: 'South Mumbai',
+      camera: '35mm · f/1.4',
+      year: '2025',
+      format: 'small-square',
+      imageUrl: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'gal-8',
+      title: 'Silhouette in Mist',
+      location: 'Matheran, IN',
+      camera: '85mm · f/2.0',
+      year: '2024',
+      format: 'vertical-narrow',
+      imageUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'gal-9',
+      title: 'Golden Quietude',
+      location: 'Jodhpur, IN',
+      camera: '50mm · f/2.8',
+      year: '2023',
+      format: 'wide-cinematic',
+      imageUrl: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: 'gal-10',
+      title: 'Tungsten Portrait',
+      location: 'Backstage',
+      camera: '50mm · f/1.2',
+      year: '2025',
+      format: 'large-feature',
+      imageUrl: 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1000&q=80',
+    },
+  ] as GalleryFrame[],
+  experience: [
+    {
+      id: 'exp-1',
+      role: 'Lead Creative Director & Editor',
+      studio: 'Atelier Noir Studio',
+      location: 'Mumbai',
+      period: '2024 — Present',
+      highlights: [
+        'Directing commercial brand films, launch trailers, and motion identity systems for consumer and luxury labels.',
+        'Overseeing end-to-end narrative scripting, on-set visual direction, offline/online editing, and final color.',
+      ],
+    },
+    {
+      id: 'exp-2',
+      role: 'Senior Video Editor & Motion Designer',
+      studio: 'Framehouse Collective',
+      location: 'Remote',
+      period: '2022 — 2024',
+      highlights: [
+        'Edited 30+ commercial spots, music visuals, and documentary shorts with high-retention narrative pacing.',
+        'Built modular motion design toolkits and title systems for multi-platform brand campaigns.',
+      ],
+    },
+    {
+      id: 'exp-3',
+      role: 'Visual Storyteller & Freelance Filmmaker',
+      studio: 'Independent',
+      location: 'India',
+      period: '2020 — 2022',
+      highlights: [
+        'Produced, shot, and edited short-form documentaries and brand stories from concept to final master.',
+      ],
+    },
+  ] as ExperienceItem[],
+};

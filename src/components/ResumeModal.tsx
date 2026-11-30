@@ -10,7 +10,7 @@ interface ResumeModalProps {
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
   const handleDownloadTxt = () => {
-    const { profile, statement, experience, disciplines } = PORTFOLIO_DATA;
+    const { profile, statement, projects, disciplines } = PORTFOLIO_DATA;
     const lines = [
       `${profile.name.toUpperCase()} — ${profile.role}`,
       `${profile.location} | ${profile.email}`,
@@ -21,12 +21,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
       'DISCIPLINES',
       disciplines.join(' · '),
       '',
-      'EXPERIENCE',
-      ...experience.flatMap((e) => [
-        `${e.role} — ${e.studio} (${e.period})`,
-        ...e.highlights.map((h) => `  • ${h}`),
-        '',
-      ]),
+      'SELECTED WORKS',
+      ...projects.map((p) => `• ${p.title} (${p.year}) — ${p.category}: ${p.boxes.join(', ')}`),
     ];
 
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
@@ -80,23 +76,35 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
 
             <div className="mt-6 space-y-6 text-sm text-stone-300">
               <div>
-                <h4 className="mb-2.5 font-mono text-xs uppercase tracking-widest text-stone-500">
-                  Experience
+                <h4 className="mb-2 font-mono text-xs uppercase tracking-widest text-stone-500">
+                  Disciplines
                 </h4>
-                <div className="space-y-3">
-                  {PORTFOLIO_DATA.experience.map((item) => (
-                    <div key={item.id} className="rounded-lg border border-white/[0.06] bg-[#070708] p-4">
+                <div className="flex flex-wrap gap-2">
+                  {PORTFOLIO_DATA.disciplines.map((d) => (
+                    <span
+                      key={d}
+                      className="rounded-md border border-white/[0.08] bg-[#070708] px-3 py-1.5 text-xs text-stone-200"
+                    >
+                      {d}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="mb-2.5 font-mono text-xs uppercase tracking-widest text-stone-500">
+                  Selected Works
+                </h4>
+                <div className="space-y-2.5">
+                  {PORTFOLIO_DATA.projects.map((project) => (
+                    <div key={project.id} className="rounded-lg border border-white/[0.06] bg-[#070708] p-3.5">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-medium text-[#f4f3ef]">
-                          {item.role} · <span className="text-stone-400">{item.studio}</span>
+                          {project.title} · <span className="text-stone-400">{project.category}</span>
                         </span>
-                        <span className="font-mono text-xs text-stone-500">{item.period}</span>
+                        <span className="font-mono text-xs text-stone-500">{project.year}</span>
                       </div>
-                      <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-stone-400">
-                        {item.highlights.map((h) => (
-                          <li key={h}>{h}</li>
-                        ))}
-                      </ul>
+                      <p className="mt-1 text-xs text-stone-400">{project.boxes.join(' · ')}</p>
                     </div>
                   ))}
                 </div>

@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AudioPodcast } from './components/AudioPodcast';
 import { Contact } from './components/Contact';
 import { CustomCursor } from './components/CustomCursor';
-import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
 import { GalleryPage } from './components/GalleryPage';
 import { Hero } from './components/Hero';
@@ -44,7 +43,6 @@ export function App() {
               <ShortFilms />
               <AudioPodcast />
               <ThroughMyLens onOpenGallery={() => setView('gallery')} />
-              <Experience />
               <Contact />
             </main>
             <Footer />

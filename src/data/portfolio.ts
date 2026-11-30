@@ -75,11 +75,11 @@ export interface GalleryFrame {
 
 export const PORTFOLIO_DATA = {
   profile: {
-    name: 'Rudra Sharma',
-    monogram: 'RS',
+    name: 'Vrushali Modi',
+    monogram: 'VM',
     role: 'Creative Director & Filmmaker',
     location: 'Mumbai / Remote Worldwide',
-    email: 'rudra.sharma@example.studio',
+    email: 'vrushali.modi@example.studio',
     instagram: 'https://instagram.com',
     vimeo: 'https://vimeo.com',
     linkedin: 'https://linkedin.com',

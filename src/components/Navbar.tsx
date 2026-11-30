@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { label: 'Shorts', href: '#short-films' },
   { label: 'Podcast', href: '#podcast' },
   { label: 'Lens', href: '#through-my-lens' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -35,7 +34,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       'short-films',
       'podcast',
       'through-my-lens',
-      'experience',
       'contact',
     ];
     const observer = new IntersectionObserver(
